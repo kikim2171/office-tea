@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>午後、お茶の時間 - 日系質感下午茶</title>
+    <style>
+        /* CSS 變數：掌控日系米色與奶茶色調 */
+        :root {
+            --bg-color: #f7f3ed;       /* 溫暖米色背景 */
+            --card-bg: #ffffff;        /* 純白卡片 */
+            --primary-color: #bfa48f;   /* 質感奶茶深色 */
+            --accent-color: #8c7662;    /* 深焙茶色 */
+            --light-brown: #d9cdb8;    /* 淺奶茶色 */
+            --text-color: #4a4238;     /* 深褐文字 */
+            --shadow: 0 8px 24px rgba(140, 118, 98, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            color: var(--text-color);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--light-brown) 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+            min-height: 100vh;
+        }
+
+        /* 刊頭圖片 (Hero Image) 區塊 */
+        .hero-banner {
+            width: 100%;
+            height: 40vh; /* 佔據螢幕高度的 40% */
+            background-image: url('hero_image.png'); /* 妳下載的圖片 */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid rgba(191, 164, 143, 0.3);
+        }
+
+        /* 刊頭文字覆蓋 (Overlay) */
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(247, 243, 237, 0.4); /* 米色透明遮罩 */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 32px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: #8a7e72;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            transform: translateY(-50px); /* 讓卡片往上浮動，與圖片交疊 */
+        }
+
+        /* 主卡片區 */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            border: 1px solid rgba(191, 164, 143, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        /* 第一階段：開啟按鈕 */
+        .start-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(191, 164, 143, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(140, 118, 98, 0.4);
+        }
+
+        /* 表單欄位控制（預設隱藏） */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 1px solid var(--light-brown);
+            border-radius: 8px;
+            background-color: #fafaf8;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(191, 164, 143, 0.15);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238c7662' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* 彈出防呆視窗 (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(74, 66, 56, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background-color: var(--card-bg);
+            max-width: 400px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: modalScale 0.3s ease forwards;
+        }
+
+        @keyframes modalScale {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px dashed var(--light-brown);
+            padding-bottom: 12px;
+        }
+
+        .receipt-info {
+            background-color: #fcfbfa;
+            border: 1px solid var(--light-brown);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .receipt-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .receipt-label {
+            color: #8a7e72;
+        }
+
+        .receipt-value {
+            font-weight: 500;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancel {
+            background-color: #f2ede6;
+        }
+
+        .btn-cancel:hover {
+            background-color: #e6ded3;
+        }
+
+        .btn-confirm {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 成功畫面 */
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 40px 0 20px 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #f0f7f4;
+            border-radius: 50%;
+            display: inline-block;
+            line-height: 48px;
+            margin-bottom: 16px;
+        }
+
+        .success-icon svg {
+            vertical-align: middle;
+            stroke: #67a683;
+        }
+
+        .success-section h2 {
+            font-size: 20px;
+            color: #558066;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-banner">
+    <div class="hero-content">
+        <h1>午後、お茶の時間</h1>
+        <p>辦公室專屬下午茶飲料訂購系統</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card" id="mainCard">
+        
+        <div class="start-section" id="startSection">
+            <button class="btn-primary" onclick="openOrderForm()">開啟「下午茶風味」</button>
+        </div>
+
+        <form class="form-section" id="orderForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="userName">訂購人姓名</label>
+                <input type="text" id="userName" class="form-control" placeholder="請輸入您的姓名" required>
+            </div>
+
+            <div class="form-group">
+                <label for="userExt">分機</label>
+                <input type="text" id="userExt" class="form-control" placeholder="請輸入 4 位數分機" required>
+            </div>
+
+            <div class="form-group">
+                <label for="drinkItem">1. 選擇飲料品項</label>
+                <select id="drinkItem" class="form-control" required>
+                    <option value="" disabled selected>請選擇飲品...</option>
+                    <optgroup label="經典找好茶">
+                        <option value="四季春青茶">四季春青茶</option>
+                        <option value="茉莉綠茶">茉莉綠茶</option>
+                        <option value="阿薩姆紅茶">阿薩姆紅茶</option>
+                        <option value="黃金烏龍">黃金烏龍</option>
+                    </optgroup>
+                    <optgroup label="甜蜜找口感">
+                        <option value="珍珠奶茶">珍珠奶茶 (大珠)</option>
+                        <option value="波霸綠奶茶">波霸綠奶茶</option>
+                        <option value="燕麥紅茶拿鐵">燕麥紅茶拿鐵</option>
+                        <option value="布丁奶茶">布丁奶茶</option>
+                        <option value="1號 (珍波椰青茶)">1號 (珍波椰青茶)</option>
+                    </optgroup>
+                    <optgroup label="新鮮找調味">
+                        <option value="冰淇淋紅茶">冰淇淋紅茶</option>
+                        <option value="旺來紅">旺來紅</option>
+                        <option value="檸檬綠茶">檸檬綠茶</option>
+                        <option value="梅果綠茶">梅果綠茶</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sugarLevel">2. 選擇甜度</label>
+                <select id="sugarLevel" class="form-control" required>
+                    <option value="" disabled selected>請選擇甜度...</option>
+                    <option value="正常糖 (10分)">正常糖 (10分)</option>
+                    <option value="少糖 (7分)">少糖 (7分)</option>
+                    <option value="半糖 (5分)">半糖 (5分)</option>
+                    <option value="微糖 (3分)">微糖 (3分)</option>
+                    <option value="二分糖 (2分)">二分糖 (2分)</option>
+                    <option value="無糖 (0分)">無糖 (0分)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="iceLevel">3. 選擇冷熱 / 冰量</label>
+                <select id="iceLevel" class="form-control" required>
+                    <option value="" disabled selected>請選擇冰量...</option>
+                    <option value="正常冰">正常冰</option>
+                    <option value="少冰">少冰</option>
+                    <option value="微冰">微冰</option>
+                    <option value="去冰">去冰</option>
+                    <option value="完全去冰">完全去冰</option>
+                    <option value="常溫">常溫</option>
+                    <option value="熱飲">熱飲</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit">確認送出訂單</button>
+        </form>
+
+        <div class="success-section" id="successSection">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h2>訂單提交成功！</h2>
+            <p style="font-size: 14px; color: #8a7e72; margin-top: 4px;">感謝填寫，請靜待下午茶送達。</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-card">
+        <div class="modal-title">確認您的茶飲訂單</div>
+        <div class="receipt-info">
+            <div class="receipt-row">
+                <span class="receipt-label">訂購人</span>
+                <span class="receipt-value" id="lblOrderName">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">分機</span>
+                <span class="receipt-value" id="lblOrderExt">-</span>
+            </div>
+            <div class="receipt-row" style="border-top: 1px dashed #e6ded3; margin-top: 12px; padding-top: 12px;">
+                <span class="receipt-label">飲品</span>
+                <span class="receipt-value" id="lblOrderDrink" style="color: #8c7662;">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">甜度</span>
+                <span class="receipt-value" id="lblOrderSugar">-</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">冰量/冷熱</span>
+                <span class="receipt-value" id="lblOrderIce">-</span>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn btn-cancel" onclick="closeModal()">返回修改</button>
+            <button class="modal-btn btn-confirm" onclick="commitOrder()">確認沒問題</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 顯示表單填寫區
+    function openOrderForm() {
+        document.getElementById('startSection').style.display = 'none';
+        document.getElementById('orderForm').style.display = 'block';
+    }
+
+    // 攔截表單送出行為，注入防呆視窗
+    function handleFormSubmit(event) {
+        event.preventDefault(); // 阻止刷新
+
+        // 讀取資料
+        const name = document.getElementById('userName').value;
+        const ext = document.getElementById('userExt').value;
+        const drink = document.getElementById('drinkItem').value;
+        const sugar = document.getElementById('sugarLevel').value;
+        const ice = document.getElementById('iceLevel').value;
+
+        // 注入防呆視窗欄位
+        document.getElementById('lblOrderName').innerText = name;
+        document.getElementById('lblOrderExt').innerText = ext;
+        document.getElementById('drinkItem').value; // We need value for receipt
+        document.getElementById('lblOrderDrink').innerText = drink;
+        document.getElementById('lblOrderSugar').innerText = sugar;
+        document.getElementById('lblOrderIce').innerText = ice;
+
+        // 秀出彈出視窗
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    // 關閉防呆視窗
+    function closeModal() {
+        document.getElementById('confirmModal').style.display = 'none';
+    }
+
+    // 完成訂單
+    function commitOrder() {
+        closeModal();
+        document.getElementById('orderForm').style.display = 'none';
+        document.getElementById('successSection').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
